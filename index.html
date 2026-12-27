@@ -1,103 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syed Zariel — Interactive Multimedia Design & UI/UX</title>
-  <meta name="description" content="Portfolio archive of Syed Zariel, Interactive Multimedia Design Student and UI/UX Designer." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>by syedzariel</title>
+  <link rel="icon" type="image/jpg" href="assets/favicon.jpg">
+  <meta name="description"
+    content="Interactive macOS desktop portfolio of Syed Zariel, Interactive Multimedia Design Student and UI/UX Designer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="identity">
-        <a href="#" class="site-name">Syed Zariel</a>
-        <p class="site-role">Interactive Multimedia Design Student / UI/UX Designer</p>
-      </div>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#archive">Archive</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <!-- Full-Bleed Desktop Canvas (100vw x 100vh) -->
+  <main class="desktop" id="desktop" aria-label="Portfolio Desktop">
+    <div class="desktop-icons" id="desktop-icons" role="list">
+      <!-- Scattered raw project thumbnails injected dynamically -->
     </div>
-  </header>
 
-  <main>
-    <section id="archive" class="archive-section" aria-labelledby="archive-heading">
-      <div class="container">
-        <div class="section-bar">
-          <h1 id="archive-heading" class="section-title">Archive</h1>
-          <span id="archive-count" class="archive-count" aria-live="polite">00 Works</span>
-        </div>
+    <div class="windows-layer" id="windows-layer" aria-live="polite">
+      <!-- Draggable macOS windows injected here -->
+    </div>
 
-        <div id="archive-grid" class="archive-grid" role="list">
-          <!-- Project cards are injected dynamically from assets/ -->
+    <!-- Dark Frosted-Glass macOS Alert Popup -->
+    <div id="mac-alert-overlay" class="mac-alert-overlay" role="alertdialog" aria-modal="true"
+      aria-labelledby="mac-alert-message" hidden>
+      <div class="mac-alert-card">
+        <span id="mac-alert-icon" class="dock-app mac-alert-icon" aria-hidden="true"></span>
+        <div class="mac-alert-body">
+          <p id="mac-alert-message" class="mac-alert-message"></p>
+          <div class="mac-alert-actions">
+            <button type="button" id="mac-alert-btn" class="mac-alert-btn">OK</button>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section id="about" class="about-section" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-label">
-          <h2 id="about-heading" class="section-title">About</h2>
-        </div>
-        <div class="about-content">
-          <p class="about-lead">
-            I’m Syed Zariel, an Interactive Multimedia Design student and UI/UX designer focused on clear digital systems, tactile interfaces, and restrained visual storytelling.
-          </p>
-          <p class="about-body">
-            My work bridges interaction design, front-end prototyping, and visual direction—stripping away unnecessary noise so content, typography, and usability remain at the center.
-          </p>
-          <dl class="about-meta">
-            <div class="meta-row">
-              <dt>Focus</dt>
-              <dd>UI/UX Design, Interactive Media, Design Systems, Prototyping</dd>
-            </div>
-            <div class="meta-row">
-              <dt>Status</dt>
-              <dd>Open to internships &amp; collaborative projects</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer id="contact" class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">&copy; <span id="current-year">2026</span> Syed Zariel</p>
-      <ul class="footer-links">
-        <li><a href="https://github.com/syedzariel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/syedzariel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:hello@syedzariel.com">Email</a></li>
-      </ul>
-    </div>
-  </footer>
+  <!-- Authentic Translucent macOS Dock -->
+  <nav class="dock-wrap" aria-label="macOS Dock">
+    <div class="dock" id="dock">
+      <!-- Creative Suite App Icons -->
+      <button type="button" class="dock-item" data-dock="ae" aria-label="Adobe Premiere Pro">
+        <span class="dock-tooltip">Adobe Premiere Pro</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/pr.png.png" alt="" />
+        </span>
+      </button>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-backdrop" data-close="true"></div>
-    <div class="lightbox-dialog">
-      <div class="lightbox-toolbar">
-        <div class="lightbox-meta">
-          <span id="lightbox-index" class="lightbox-index">01 / 01</span>
-          <h2 id="lightbox-title" class="lightbox-title">Project Title</h2>
-        </div>
-        <div class="lightbox-controls">
-          <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Previous project">Prev</button>
-          <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Next project">Next</button>
-          <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close preview">Close</button>
-        </div>
-      </div>
-      <figure class="lightbox-figure">
-        <img id="lightbox-image" src="" alt="" />
-        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
-      </figure>
+      <button type="button" class="dock-item" data-dock="ps" aria-label="Photoshop">
+        <span class="dock-tooltip">Photoshop</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/ps.png.png" alt="" />
+        </span>
+      </button>
+
+      <button type="button" class="dock-item" data-dock="ai" aria-label="Illustrator">
+        <span class="dock-tooltip">Illustrator</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/ai.png.png" alt="" />
+        </span>
+      </button>
+
+      <button type="button" class="dock-item" data-dock="warning" aria-label="FYP Warning">
+        <span class="dock-tooltip">FYP Error 404</span>
+        <span class="dock-app dock-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              fill="#FFCC00" stroke="#D99B00" stroke-width="1.2" stroke-linejoin="round" />
+            <line x1="12" y1="9" x2="12" y2="14" stroke="#1C1C1E" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="12" cy="17.2" r="1.15" fill="#1C1C1E" />
+          </svg>
+        </span>
+      </button>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- Notes (About Me) -->
+      <button type="button" class="dock-item" data-dock="about" aria-label="About Me (Notes)">
+        <span class="dock-tooltip">About Me</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/notes.png.png" alt="" />
+        </span>
+        <span class="dock-dot" id="dot-about"></span>
+      </button>
+
+      <!-- Gallery (Photos) -->
+      <button type="button" class="dock-item" data-dock="photos" aria-label="Gallery">
+        <span class="dock-tooltip">Gallery</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/gallery.png.png" alt="" />
+        </span>
+        <span class="dock-dot" id="dot-photos"></span>
+      </button>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/syedzariel" target="_blank" rel="noopener noreferrer" class="dock-item"
+        aria-label="Instagram">
+        <span class="dock-tooltip">Instagram</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/instagram.png.png" alt="" />
+        </span>
+      </a>
+
+      <!-- Mail -->
+      <a href="mailto:syedzariel@gmail.com" class="dock-item" aria-label="Email Syed Zariel">
+        <span class="dock-tooltip">syedzariel@gmail.com</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/mail.png.png" alt="" />
+        </span>
+      </a>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- GitHub / Archive -->
+      <a href="https://github.com/sydzriel" target="_blank" rel="noopener noreferrer" class="dock-item"
+        aria-label="GitHub">
+        <span class="dock-tooltip">GitHub</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/github.png.png" alt="" />
+        </span>
+      </a>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- Trash Bin -->
+      <button type="button" class="dock-item" data-dock="trash" aria-label="Trash">
+        <span class="dock-tooltip">Trash</span>
+        <span class="dock-app dock-app-img" aria-hidden="true">
+          <img src="assets/dock-icons/trash.png.png" alt="" />
+        </span>
+        <span class="dock-dot" id="dot-trash"></span>
+      </button>
     </div>
-  </div>
+  </nav>
 </body>
+
 </html>
