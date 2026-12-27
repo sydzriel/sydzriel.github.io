@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Zariel — Interactive Multimedia Design & UI/UX</title>
+  <meta name="description" content="Portfolio archive of Syed Zariel, Interactive Multimedia Design Student and UI/UX Designer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="identity">
+        <a href="#" class="site-name">Syed Zariel</a>
+        <p class="site-role">Interactive Multimedia Design Student / UI/UX Designer</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="archive" class="archive-section" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-bar">
+          <h1 id="archive-heading" class="section-title">Archive</h1>
+          <span id="archive-count" class="archive-count" aria-live="polite">00 Works</span>
+        </div>
+
+        <div id="archive-grid" class="archive-grid" role="list">
+          <!-- Project cards are injected dynamically from assets/ -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-label">
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+        <div class="about-content">
+          <p class="about-lead">
+            I’m Syed Zariel, an Interactive Multimedia Design student and UI/UX designer focused on clear digital systems, tactile interfaces, and restrained visual storytelling.
+          </p>
+          <p class="about-body">
+            My work bridges interaction design, front-end prototyping, and visual direction—stripping away unnecessary noise so content, typography, and usability remain at the center.
+          </p>
+          <dl class="about-meta">
+            <div class="meta-row">
+              <dt>Focus</dt>
+              <dd>UI/UX Design, Interactive Media, Design Systems, Prototyping</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Status</dt>
+              <dd>Open to internships &amp; collaborative projects</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Syed Zariel</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/syedzariel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/syedzariel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:hello@syedzariel.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div class="lightbox-meta">
+          <span id="lightbox-index" class="lightbox-index">01 / 01</span>
+          <h2 id="lightbox-title" class="lightbox-title">Project Title</h2>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Previous project">Prev</button>
+          <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Next project">Next</button>
+          <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close preview">Close</button>
+        </div>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" src="" alt="" />
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+</body>
+</html>
