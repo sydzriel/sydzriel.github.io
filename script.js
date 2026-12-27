@@ -419,7 +419,7 @@
     const discoveredDirs = (await tryDirectorySubfolders()) || (await tryGitHubSubfolders()) || [];
 
     for (const dir of discoveredDirs) {
-      if (dir === "trash") continue;
+      if (dir === "trash" || dir === "dock-icons") continue;
       if (!knownMap.has(dir)) {
         knownMap.set(dir, {
           id: dir,
