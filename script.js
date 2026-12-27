@@ -269,8 +269,9 @@
       description:
         "A curated collection of digital and promotional banner designs focused on strong visual hierarchy, eye-catching typography and clear call-to-action composition.",
       folder: "assets/banner-design/",
-      cover: "01-banner.jpg",
+      cover: "00-banner.jpg",
       files: [
+        "00-banner.jpg",
         "01-banner.jpg",
         "02-banner.jpg",
         "03-banner.jpg",
