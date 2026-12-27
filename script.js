@@ -224,10 +224,10 @@
       category: "Branding / Visual Identity / Design",
       description: "Visual identity, branding and promotional design series for Everun.",
       folder: "assets/everun/",
-      cover: "01-everun.jpg",
+      cover: "01-everun.png",
       files: [
-        "01-everun.jpg",
-        "02-everun.png",
+        "01-everun.png",
+        "02-everun.jpg",
         "03-everun.png",
         "04-everun.png",
         "05-everun.png",
