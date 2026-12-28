@@ -22,6 +22,8 @@
     { left: 77, top: 53 },
     { left: 44, top: 73 },
     { left: 58, top: 75 },
+    { left: 26, top: 74 },
+    { left: 73, top: 72 },
   ];
 
   const KNOWN_PROJECTS = [
@@ -187,17 +189,15 @@
       ],
     },
     {
-      id: "philosophy-poster",
-      desktopLabel: "Climate Crisis",
-      windowTitle: "Climate Crisis Poster",
-      title: "Climate Crisis & Global Responsibility",
-      year: "2025",
-      category: "Infographic / Poster Design",
-      description:
-        "An infographic poster designed for a Philosophy subject assignment, analyzing the climate crisis and global responsibility through the PESTEL framework, utilitarianism and environmental ethics.",
-      folder: "assets/philosophy-poster/",
-      cover: "01-poster.jpg",
-      files: ["01-poster.jpg"],
+      id: "short-video",
+      title: "OVERCAST",
+      year: "2023",
+      category: "Video / Motion / Short Video",
+      description: "Quiet moments under an overcast sky.",
+      folder: "",
+      cover: "",
+      files: [],
+      localVideos: [{ src: "assets/videos/video-baru.mp4" }],
     },
     {
       id: "quiz-game-ui",
@@ -322,13 +322,40 @@
         "04-sticker.jpg",
       ],
     },
+    {
+      id: "video-showcase",
+      title: "SHORT TRIP SUNGAI SUNGAI TUA",
+      year: "2026",
+      category: "Video / Motion / Editing",
+      description: "Short Trip Taman Eko Rimba Sungai Tua",
+      folder: "",
+      cover: "",
+      files: [],
+      videos: ["https://www.youtube.com/watch?v=-SxzpzK2t94&t=33s"],
+    },
+    {
+      id: "morning-frames",
+      title: "MORNING FRAMES",
+      year: "2026",
+      category: "Video / Cinematography / Nature",
+      description: "Four quiet mornings captured in 9:16.",
+      folder: "",
+      cover: "",
+      files: [],
+      localVideos: [
+        { src: "assets/videos/sunrise-1.MP4", title: "Sunrise 1" },
+        { src: "assets/videos/sunrise-2.mp4", title: "Sunrise 2" },
+        { src: "assets/videos/sunrise-3.mp4", title: "Sunrise 3" },
+        { src: "assets/videos/sunrise-4.MP4", title: "Sunrise 4" },
+      ],
+    },
   ];
 
   const desktopIconsEl = document.getElementById("desktop-icons");
   const windowsLayerEl = document.getElementById("windows-layer");
 
   let projects = [];
-  let topZ = 100;
+  let topZ = 200;
   const openWindows = new Map();
   let previewState = { project: null, index: 0 };
 
@@ -420,7 +447,7 @@
     const discoveredDirs = (await tryDirectorySubfolders()) || (await tryGitHubSubfolders()) || [];
 
     for (const dir of discoveredDirs) {
-      if (dir === "trash" || dir === "dock-icons") continue;
+      if (dir === "trash" || dir === "dock-icons" || dir === "videos" || dir === "philosophy-poster") continue;
       if (!knownMap.has(dir)) {
         knownMap.set(dir, {
           id: dir,
@@ -451,7 +478,12 @@
       })
     );
 
-    return resolved.filter((p) => p.images.length > 0 || (Array.isArray(p.videos) && p.videos.length > 0));
+    return resolved.filter(
+      (p) =>
+        p.images.length > 0 ||
+        (Array.isArray(p.videos) && p.videos.length > 0) ||
+        (Array.isArray(p.localVideos) && p.localVideos.length > 0)
+    );
   }
 
   /* -------------------- Scattered Desktop Thumbnails -------------------- */
@@ -550,9 +582,17 @@
       btn.style.left = `${spot.left}%`;
       btn.style.top = `${spot.top}%`;
 
+      const thumbSrc = getProjectThumbnail(project);
+      const firstLocalVideo = Array.isArray(project.localVideos) ? project.localVideos[0] : null;
+      const thumbMediaHtml = thumbSrc
+        ? `<img src="${thumbSrc}" alt="${project.desktopLabel || project.title}" />`
+        : firstLocalVideo
+          ? `<video src="${firstLocalVideo.src}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>`
+          : "";
+
       btn.innerHTML = `
         <div class="desktop-icon-thumb">
-          <img src="${getProjectThumbnail(project)}" alt="${project.desktopLabel || project.title}" />
+          ${thumbMediaHtml}
         </div>
         <span class="desktop-icon-label">${project.desktopLabel || project.title}</span>
       `;
@@ -592,6 +632,7 @@
   function closeWindow(id) {
     const win = openWindows.get(id);
     if (!win || win.classList.contains("is-closing")) return;
+    win.querySelectorAll("video").forEach((v) => v.pause());
     openWindows.delete(id);
     if (id === "preview") previewState = { project: null, index: 0 };
     updateDockIndicators();
@@ -741,14 +782,22 @@
     }
 
     const videos = Array.isArray(project.videos) ? project.videos : [];
-    const totalCount = project.images.length + videos.length;
+    const localVideos = Array.isArray(project.localVideos) ? project.localVideos : [];
+    const totalCount = project.images.length + videos.length + localVideos.length;
+
+    const thumbSrc = getProjectThumbnail(project);
+    const heroMediaHtml = thumbSrc
+      ? `<img src="${thumbSrc}" alt="${project.title}" />`
+      : localVideos[0]
+        ? `<video src="${localVideos[0].src}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>`
+        : "";
 
     const wrap = document.createElement("div");
     wrap.className = "info-window-content";
     wrap.innerHTML = `
       <div class="info-hero">
         <div class="info-hero-icon">
-          <img src="${getProjectThumbnail(project)}" alt="${project.title}" />
+          ${heroMediaHtml}
         </div>
         <div>
           <h3 class="info-hero-title">${project.title}</h3>
@@ -818,6 +867,44 @@
         })
         .catch(() => { });
     });
+
+    if (localVideos.length === 1) {
+      const singleWrap = document.createElement("div");
+      singleWrap.className = "info-single-video";
+
+      const videoEl = document.createElement("video");
+      videoEl.controls = true;
+      videoEl.playsInline = true;
+      videoEl.preload = "metadata";
+      videoEl.src = localVideos[0].src;
+      videoEl.addEventListener("loadedmetadata", () => {
+        if (videoEl.videoHeight > videoEl.videoWidth) {
+          singleWrap.classList.add("is-vertical");
+        }
+      });
+
+      singleWrap.appendChild(videoEl);
+      stack.appendChild(singleWrap);
+    } else if (localVideos.length > 1) {
+      const localGrid = document.createElement("div");
+      localGrid.className = "info-local-video-grid";
+
+      localVideos.forEach((vid) => {
+        const card = document.createElement("div");
+        card.className = "info-local-video-card";
+
+        const videoEl = document.createElement("video");
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.preload = "metadata";
+        videoEl.src = vid.src;
+
+        card.appendChild(videoEl);
+        localGrid.appendChild(card);
+      });
+
+      stack.appendChild(localGrid);
+    }
 
     createWindow({
       id,
@@ -890,7 +977,6 @@
 
   function openAboutWindow() {
     const capabilities = [
-      "Anything",
       "Brand Identity & Visual Communication",
       "UI/UX Design",
       "Web Design & Interactive Prototypes",
@@ -959,7 +1045,7 @@
       <aside class="about-sidebar" role="tablist" aria-label="About sections">
         <button type="button" class="about-tab-btn is-active" role="tab" aria-selected="true" data-tab="about-me">
           <span>About me</span>
-          <span class="about-tab-count">14</span>
+          <span class="about-tab-count">${capabilities.length}</span>
         </button>
         <button type="button" class="about-tab-btn" role="tab" aria-selected="false" data-tab="cv">
           <span>CV</span>
@@ -972,6 +1058,7 @@
       </aside>
 
       <div class="about-main">
+        <img src="assets/logo.png" alt="Logo" class="about-logo" />
         <section class="about-pane" data-pane="about-me">
           <p class="about-intro">
             Interactive Multimedia Design student, Graphic Designer, UI/UX Designer, Photographer and sometimes a Video Editor too. Honestly, I just love turning ideas into visuals that feel clean, thoughtful and fun to interact with. To put it simply, I design, shoot, code and piece everything together so a project actually comes to life.
